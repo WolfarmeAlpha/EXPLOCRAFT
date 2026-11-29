@@ -396,7 +396,7 @@ static void Layout(int W, int H, Btn out[4]) {
 // ---------------------------------------------------------------- main
 int main(void) {
     InitWindow(1280, 720, "EXPLOCRAFT");
-    rlSetClipPlanes(0.1, 400.0);
+    //rlSetClipPlanes(0.1, 400.0);
     SetTargetFPS(60);
     gMat = LoadMaterialDefault();
 
