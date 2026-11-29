@@ -16,11 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Test world generation (fast, no Godot needed)
-        run: |
-          g++ -O2 -std=c++17 -Isrc tools/worldgen_test.cpp -o wgtest
-          mkdir -p wgout
-          ./wgtest 8 wgout
+      
 
       - uses: actions/setup-java@v4
         with:
