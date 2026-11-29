@@ -194,7 +194,7 @@ void ExploGame::_ready() {
 
 	// Look: film-like tone mapping, a little more color, haze that fades far land into the sky,
 	// and a bigger glowing sun.
-	env->set_tonemap_mode(Environment::TONE_MAPPER_FILMIC);
+	env->set_tonemapper(Environment::TONE_MAPPER_FILMIC);
 	env->set_adjustment_enabled(true);
 	env->set_adjustment_contrast(1.05f);
 	env->set_adjustment_saturation(1.12f);
