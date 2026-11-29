@@ -28,7 +28,7 @@ add_library(main SHARED
   ${GLUE}/android_native_app_glue.c)
 
 target_compile_definitions(main PRIVATE PLATFORM_ANDROID GRAPHICS_API_OPENGL_ES2)
-target_include_directories(main PRIVATE ${RAYLIB_SRC} ${RAYLIB_SRC}/external ${GLUE})
+target_include_directories(main PRIVATE ${RAYLIB_SRC} ${GLUE})
 target_compile_options(main PRIVATE -ffunction-sections -fdata-sections -w)
 target_link_options(main PRIVATE -u ANativeActivity_onCreate)
 target_link_libraries(main log android EGL GLESv2 OpenSLES dl m c)
