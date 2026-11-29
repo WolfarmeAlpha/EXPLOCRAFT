@@ -1,0 +1,40 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Get raylib 5.0
+        run: |
+          git clone --depth 1 --branch 5.0 https://github.com/raysan5/raylib.git raylib
+          # 24-bit depth buffer so far blocks don't flicker
+          sed -i 's/EGL_DEPTH_SIZE, 16/EGL_DEPTH_SIZE, 24/' raylib/src/platforms/rcore_android.c
+
+      - name: Install Android NDK and CMake
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0" "ndk;26.1.10909125" "cmake;3.22.1"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explocraft-apk
+          path: build/outputs/apk/debug/*.apk
