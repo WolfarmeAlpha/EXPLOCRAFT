@@ -27,7 +27,7 @@ add_library(main SHARED
   ${RAYLIB_SRC}/utils.c
   ${GLUE}/android_native_app_glue.c)
 
-target_compile_definitions(main PRIVATE PLATFORM_ANDROID GRAPHICS_API_OPENGL_ES2)
+target_compile_definitions(main PRIVATE PLATFORM_ANDROID GRAPHICS_API_OPENGL_ES2 RL_CULL_DISTANCE_NEAR=0.1 RL_CULL_DISTANCE_FAR=400.0 "rlSetClipPlanes(a,b)=")
 target_include_directories(main PRIVATE ${RAYLIB_SRC} ${GLUE})
 target_compile_options(main PRIVATE -ffunction-sections -fdata-sections -w)
 target_link_options(main PRIVATE -u ANativeActivity_onCreate)
